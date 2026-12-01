@@ -11,6 +11,7 @@ booking-calendars--id--time-slots:
       > * All datetime strings are [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) in full form. For example, `2024-11-29T09:30:00.000Z`.
       > * All datetime strings are in UTC.
       > * The difference between `start_time` and `end_time` must be less than or equal to 30 days.
+      > * Slots are returned for a single meeting duration. If you do not specify one, slots are returned for the Booking Calendar's default duration.
     operationId: get-available-time-slots-for-booking-calendar
     parameters:
       - name: start_time
@@ -33,6 +34,14 @@ booking-calendars--id--time-slots:
           type: string
           format: date-time
           default: ""
+      - name: duration_minutes
+        in: query
+        required: false
+        description: >-
+          The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar
+          settings. Defaults to the Booking Calendar's default duration.
+        schema:
+          type: integer
       - name: id
         in: path
         description: ID of the booking calendar
