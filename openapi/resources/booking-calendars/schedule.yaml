@@ -25,7 +25,7 @@ booking-calendars--id--schedule:
 
       ### Booking a specific duration
 
-      A Booking Calendar can offer up to four meeting durations, with one marked as the default. Pass `duration` to book a duration other than the default.
+      When a Booking Calendar is configured with multiple meeting durations, pass a single duration value to select the desired length. If no value is passed, the booking automatically uses the calendar's default duration.
 
       The value must match a duration configured on the Booking Calendar. To get times that can hold the duration you want, pass the same value to the "Get available time slots for a booking calendar" endpoint first. Availability differs by duration, so a 90-minute option only returns times with 90 free minutes.
     operationId: book-a-time-slot-for-a-booking-calendar
