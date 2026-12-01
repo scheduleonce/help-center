@@ -34,7 +34,7 @@ booking-calendars--id--time-slots:
           type: string
           format: date-time
           default: ""
-      - name: duration_minutes
+      - name: duration
         in: query
         required: false
         description: >-

@@ -956,7 +956,7 @@
             }
           },
           {
-            "name": "duration_minutes",
+            "name": "duration",
             "in": "query",
             "required": false,
             "description": "The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. Defaults to the Booking Calendar's default duration.",
@@ -1155,7 +1155,7 @@
           "Booking Calendars"
         ],
         "summary": "Book a time slot",
-        "description": "Book a time from the available time slots\n\n> [!note]\n> Notes On Using This Endpoint\n> * This endpoint is designed to be used with the \"Get available time slots\" endpoint. First, retrieve available time slots for a specific time range, and then use this endpoint to book one of those slots.\n> * You can only select a location from those offered within the available time slots.\n> * All datetime strings are [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) in full form. For example, `2024-11-29T09:30:00.000Z`.\n\n> [!tip]\n> Using Custom Fields  \n> In addition to the standard fields, you can pass your own data by including custom key-value pairs within the `booking_form` object in the request body.\n>\n> * **Field Name (Key)**: The key for each custom field must exactly match the mapped field name of the corresponding question configured in your Booking page's form settings.\n> * **Field Value**: The data type of the value must match the question's type:\n>   * For Text and Picklist (single-select) questions, provide a string.\n>   * For Picklist (multi-select) questions, provide an array of strings.\n>\n> Please note that for picklist fields, any values that do not match a pre-configured option will be ignored by the system during booking.\n\n### Booking a specific duration\n\nA Booking Calendar can offer up to four meeting durations, with one marked as the default. Pass `duration_minutes` to book a duration other than the default.\n\nThe value must match a duration configured on the Booking Calendar. To get times that can hold the duration you want, pass the same value to the \"Get available time slots for a booking calendar\" endpoint first. Availability differs by duration, so a 90-minute option only returns times with 90 free minutes.\n",
+        "description": "Book a time from the available time slots\n\n> [!note]\n> Notes On Using This Endpoint\n> * This endpoint is designed to be used with the \"Get available time slots\" endpoint. First, retrieve available time slots for a specific time range, and then use this endpoint to book one of those slots.\n> * You can only select a location from those offered within the available time slots.\n> * All datetime strings are [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) in full form. For example, `2024-11-29T09:30:00.000Z`.\n\n> [!tip]\n> Using Custom Fields  \n> In addition to the standard fields, you can pass your own data by including custom key-value pairs within the `booking_form` object in the request body.\n>\n> * **Field Name (Key)**: The key for each custom field must exactly match the mapped field name of the corresponding question configured in your Booking page's form settings.\n> * **Field Value**: The data type of the value must match the question's type:\n>   * For Text and Picklist (single-select) questions, provide a string.\n>   * For Picklist (multi-select) questions, provide an array of strings.\n>\n> Please note that for picklist fields, any values that do not match a pre-configured option will be ignored by the system during booking.\n\n### Booking a specific duration\n\nA Booking Calendar can offer up to four meeting durations, with one marked as the default. Pass `duration` to book a duration other than the default.\n\nThe value must match a duration configured on the Booking Calendar. To get times that can hold the duration you want, pass the same value to the \"Get available time slots for a booking calendar\" endpoint first. Availability differs by duration, so a 90-minute option only returns times with 90 free minutes.\n",
         "operationId": "book-a-time-slot-for-a-booking-calendar",
         "parameters": [
           {
@@ -1231,7 +1231,7 @@
                     "type": "object",
                     "description": "The location object is optional. If omitted, the system automatically selects an available host's pre-set location (such as `virtual`, `virtual_static` or `physical`), prioritizing `virtual` whenever it is an available option. **Note:** If only a single location is available for the slot, that location will be automatically selected. To use a guest-driven location type like `in_person_by_guest` or `guest_phone`, the value must be explicitly provided."
                   },
-                  "duration_minutes": {
+                  "duration": {
                     "type": "integer",
                     "description": "The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. If omitted, the Booking Calendar's default duration is used."
                   }
@@ -1292,7 +1292,7 @@
                     "value": {
                       "type": "invalid_request_error",
                       "message": "The duration is not valid",
-                      "param": "duration_minutes"
+                      "param": "duration"
                     }
                   }
                 },

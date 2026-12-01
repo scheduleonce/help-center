@@ -678,7 +678,7 @@ paths:
             type: string
             format: date-time
             default: ""
-        - name: duration_minutes
+        - name: duration
           in: query
           required: false
           description: The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. Defaults to the Booking Calendar's default duration.
@@ -847,7 +847,7 @@ paths:
 
         ### Booking a specific duration
 
-        A Booking Calendar can offer up to four meeting durations, with one marked as the default. Pass `duration_minutes` to book a duration other than the default.
+        A Booking Calendar can offer up to four meeting durations, with one marked as the default. Pass `duration` to book a duration other than the default.
 
         The value must match a duration configured on the Booking Calendar. To get times that can hold the duration you want, pass the same value to the "Get available time slots for a booking calendar" endpoint first. Availability differs by duration, so a 90-minute option only returns times with 90 free minutes.
       operationId: book-a-time-slot-for-a-booking-calendar
@@ -917,7 +917,7 @@ paths:
                   required: []
                   type: object
                   description: The location object is optional. If omitted, the system automatically selects an available host's pre-set location (such as `virtual`, `virtual_static` or `physical`), prioritizing `virtual` whenever it is an available option. **Note:** If only a single location is available for the slot, that location will be automatically selected. To use a guest-driven location type like `in_person_by_guest` or `guest_phone`, the value must be explicitly provided.
-                duration_minutes:
+                duration:
                   type: integer
                   description: The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. If omitted, the Booking Calendar's default duration is used.
               required:
@@ -958,7 +958,7 @@ paths:
                   value:
                     type: invalid_request_error
                     message: The duration is not valid
-                    param: duration_minutes
+                    param: duration
               schema:
                 $ref: "#/components/schemas/Error"
         "401":

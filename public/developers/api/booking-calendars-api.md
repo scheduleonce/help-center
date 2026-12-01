@@ -1538,7 +1538,7 @@ Notes On Using This Endpoint
 - **`end_time`**: `string`, format: `date-time`, default: `""`
 
   The date and time up to which to check for available slots. If not provided, the system defaults to one week from `start_time`.
-- **`duration_minutes`**: `integer`
+- **`duration`**: `integer`
 
   The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. Defaults to the Booking Calendar's default duration.
 
@@ -1730,7 +1730,7 @@ Please note that for picklist fields, any values that do not match a pre-configu
 
 ### Booking a specific duration
 
-A Booking Calendar can offer up to four meeting durations, with one marked as the default. Pass `duration_minutes` to book a duration other than the default.
+A Booking Calendar can offer up to four meeting durations, with one marked as the default. Pass `duration` to book a duration other than the default.
 
 The value must match a duration configured on the Booking Calendar. To get times that can hold the duration you want, pass the same value to the "Get available time slots for a booking calendar" endpoint first. Availability differs by duration, so a 90-minute option only returns times with 90 free minutes.
 
@@ -1763,7 +1763,7 @@ The value must match a duration configured on the Booking Calendar. To get times
 - **`start_time` (required)**: `string`, format: `date-time`
 
   The date and time of the time slot
-- **`duration_minutes`**: `integer`
+- **`duration`**: `integer`
 
   The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. If omitted, the Booking Calendar's default duration is used.
 - **`location`**: `object`
@@ -1808,7 +1808,7 @@ The value must match a duration configured on the Booking Calendar. To get times
     "type": "physical",
     "value": null
   },
-  "duration_minutes": 1
+  "duration": 1
 }
 ```
 
@@ -1860,7 +1860,7 @@ The value must match a duration configured on the Booking Calendar. To get times
 {
   "type": "invalid_request_error",
   "message": "The duration is not valid",
-  "param": "duration_minutes"
+  "param": "duration"
 }
 ```
 
