@@ -24,6 +24,8 @@ The tool queries your Booking Calendar's configuration to identify valid availab
 - Busy times from connected calendar
 - Buffer settings
 
+If the Booking Calendar offers more than one duration, the agent should pass the duration the guest is considering. Slots are returned for a single duration, and a longer meeting needs a longer free window, so a 90-minute option will not return every time a 30-minute option does.
+
 :::note
 The only exception to the Booking Settings tab is Bookable days; instead the search window is determined by the specific date range provided in the tool request.
 :::
@@ -62,6 +64,9 @@ Once you choose a time slot from the results of **Get available time slots**, th
 - Start Time: Must be provided in ISO 8601 format
 - Time Zone: Must be provided in IANA Time Zone format (e.g., `America/New_York`)
 - Location (must match with the one returned from previous step)
+- Duration: The meeting length in minutes. Must be one of the durations configured on the Booking Calendar. If omitted, the default duration is used.
+
+If the guest asks for a length the calendar does not offer, the agent should offer one of the configured durations instead of booking and correcting afterwards.
 
 The tool then finalizes and creates the booking for you.
 

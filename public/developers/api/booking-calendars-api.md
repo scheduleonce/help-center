@@ -1518,6 +1518,7 @@ Notes On Using This Endpoint
 - All datetime strings are [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) in full form. For example, `2024-11-29T09:30:00.000Z`.
 - All datetime strings are in UTC.
 - The difference between `start_time` and `end_time` must be less than or equal to 30 days.
+- Slots are returned for a single meeting duration. If you do not specify one, slots are returned for the Booking Calendar's default duration.
 
 **Servers:** [Inherited servers](#scalar-context-global-servers)
 
@@ -1537,6 +1538,9 @@ Notes On Using This Endpoint
 - **`end_time`**: `string`, format: `date-time`, default: `""`
 
   The date and time up to which to check for available slots. If not provided, the system defaults to one week from `start_time`.
+- **`duration`**: `integer`
+
+  The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. Defaults to the Booking Calendar's default duration.
 
 #### Responses
 
@@ -1724,6 +1728,12 @@ In addition to the standard fields, you can pass your own data by including cust
 
 Please note that for picklist fields, any values that do not match a pre-configured option will be ignored by the system during booking.
 
+### Booking a specific duration
+
+When a Booking Calendar is configured with multiple meeting durations, pass a single duration value to select the desired length. If no value is passed, the booking automatically uses the calendar's default duration.
+
+The value must match a duration configured on the Booking Calendar. To get times that can hold the duration you want, pass the same value to the "Get available time slots for a booking calendar" endpoint first. Availability differs by duration, so a 90-minute option only returns times with 90 free minutes.
+
 **Servers:** [Inherited servers](#scalar-context-global-servers)
 
 **Authentication:** [Global authentication](#scalar-context-global-authentication)
@@ -1753,6 +1763,9 @@ Please note that for picklist fields, any values that do not match a pre-configu
 - **`start_time` (required)**: `string`, format: `date-time`
 
   The date and time of the time slot
+- **`duration`**: `integer`
+
+  The meeting duration in minutes. Must be one of the durations configured in the Booking Calendar settings. If omitted, the Booking Calendar's default duration is used.
 - **`location`**: `object`
 
   The location object is optional. If omitted, the system automatically selects an available host's pre-set location (such as `virtual`, `virtual_static` or `physical`), prioritizing `virtual` whenever it is an available option. **Note:** If only a single location is available for the slot, that location will be automatically selected. To use a guest-driven location type like `in_person_by_guest` or `guest_phone`, the value must be explicitly provided.
@@ -1779,7 +1792,7 @@ Please note that for picklist fields, any values that do not match a pre-configu
 
 ```json
 {
-  "start_time": "2026-11-26T10:06:59.155Z",
+  "start_time": "2026-01-15T14:00:00Z",
   "guest_time_zone": "",
   "booking_form": {
     "name": "",
@@ -1794,7 +1807,8 @@ Please note that for picklist fields, any values that do not match a pre-configu
   "location": {
     "type": "physical",
     "value": null
-  }
+  },
+  "duration": 1
 }
 ```
 
@@ -1837,6 +1851,16 @@ Please note that for picklist fields, any values that do not match a pre-configu
   "type": "invalid_request_error",
   "message": "The selected start time is not available.",
   "param": "start_time"
+}
+```
+
+**Example: Duration not configured**
+
+```json
+{
+  "type": "invalid_request_error",
+  "message": "The duration is not valid",
+  "param": "duration"
 }
 ```
 
@@ -7310,7 +7334,7 @@ Base webhook event structure sent to your webhook URL
 
 - **`duration_minutes`**: `number`
 
-  Meeting duration in minutes.
+  The default meeting duration in minutes. When a Booking Calendar offers more than one duration, this is the one used if a booking does not specify a duration.
 - **`host`**: `string`
 
   The user id / team id of the booking calendar meeting host. Additional attendees are not included.

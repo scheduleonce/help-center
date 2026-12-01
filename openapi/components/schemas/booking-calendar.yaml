@@ -32,7 +32,10 @@ BookingCalendar:
       example: true
     duration_minutes:
       type: number
-      description: Meeting duration in minutes.
+      description: >-
+        The default meeting duration in minutes. When a Booking Calendar offers
+        more than one duration, this is the one used if a booking does not
+        specify a duration.
       example: 30
 
 BookingCalendarList:

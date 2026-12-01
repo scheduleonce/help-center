@@ -22,6 +22,12 @@ booking-calendars--id--schedule:
       >   * For Picklist (multi-select) questions, provide an array of strings.
       >
       > Please note that for picklist fields, any values that do not match a pre-configured option will be ignored by the system during booking.
+
+      ### Booking a specific duration
+
+      When a Booking Calendar is configured with multiple meeting durations, pass a single duration value to select the desired length. If no value is passed, the booking automatically uses the calendar's default duration.
+
+      The value must match a duration configured on the Booking Calendar. To get times that can hold the duration you want, pass the same value to the "Get available time slots for a booking calendar" endpoint first. Availability differs by duration, so a 90-minute option only returns times with 90 free minutes.
     operationId: book-a-time-slot-for-a-booking-calendar
     parameters:
       - name: id
@@ -40,6 +46,7 @@ booking-calendars--id--schedule:
                 type: string
                 format: date-time
                 description: The date and time of the time slot
+                example: "2026-01-15T14:00:00Z"
               guest_time_zone:
                 type: string
                 description: >-
@@ -91,6 +98,12 @@ booking-calendars--id--schedule:
                 required: []
                 type: object
                 description: The location object is optional. If omitted, the system automatically selects an available host's pre-set location (such as `virtual`, `virtual_static` or `physical`), prioritizing `virtual` whenever it is an available option. **Note:** If only a single location is available for the slot, that location will be automatically selected. To use a guest-driven location type like `in_person_by_guest` or `guest_phone`, the value must be explicitly provided.
+              duration:
+                type: integer
+                description: >-
+                  The meeting duration in minutes. Must be one of the durations
+                  configured in the Booking Calendar settings. If omitted, the
+                  Booking Calendar's default duration is used.
             required:
               - start_time
               - guest_time_zone
@@ -129,6 +142,11 @@ booking-calendars--id--schedule:
                   type: invalid_request_error
                   message: "The selected start time is not available."
                   param: start_time
+              "Duration not configured":
+                value:
+                  type: invalid_request_error
+                  message: "The duration is not valid"
+                  param: duration
             schema:
               $ref: "../../components/schemas/common.yaml#/Error"
       "402":
